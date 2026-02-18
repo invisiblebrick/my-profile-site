@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>슈퍼맨 - 정의의 수호자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .skill-bar {
+            animation: fillBar 1.5s ease-out forwards;
+        }
+        @keyframes fillBar {
+            from { width: 0%; }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-black text-white m-0 p-0">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-black/90 backdrop-blur-md border-b border-gray-800 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-bold text-white">SUPERMAN</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">홈</a>
+                        <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">소개</a>
+                        <a href="#skills" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">능력</a>
+                        <a href="#portfolio" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">업적</a>
+                        <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">연락처</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">홈</a>
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">소개</a>
+                <a href="#skills" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">능력</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">업적</a>
+                <a href="#contact" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="w-full bg-black relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-900 via-black to-gray-900"></div>
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 relative z-10 text-center">
+            <div class="fade-in" style="animation-delay: 0.1s;">
+                <div class="w-32 h-32 mx-auto mb-8 bg-gray-800 rounded-full flex items-center justify-center shadow-2xl">
+                    <span class="text-5xl">🦸‍♂️</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">슈퍼맨</h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-4 font-light">정의의 수호자</p>
+                <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">악당들을 물리치고 세상을 구하는 것이 제 사명입니다</p>
+                <a href="#contact" class="inline-block bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-200 transition-all transform hover:scale-105 shadow-lg">
+                    도움이 필요하신가요?
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="pt-0 pb-20 md:pb-32 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">소개</h2>
+                <div class="w-20 h-1 bg-white mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-white">안녕하세요, 슈퍼맨입니다! 👋</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        저는 물루로 악당들을 물리치고, 위험한 사람들을 구하는 일을 하고 있습니다.
+                        크립톤 행성에서 왔지만 지구를 제 고향처럼 여기며 살고 있습니다.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        비상 상황이 발생하면 언제든지 출동하여 시민들의 안전을 지키는 것이 제 일입니다.
+                        정의와 평화를 위해 싸우는 것이 제 인생의 목표입니다.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-white">∞</span>
+                            <span class="text-sm text-gray-400">구조한 사람</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-white">0</span>
+                            <span class="text-sm text-gray-400">놓친 악당</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-white">100%</span>
+                            <span class="text-sm text-gray-400">정의 실현율</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-gray-700 to-gray-600 rounded-2xl opacity-30 blur-lg"></div>
+                    <div class="relative bg-gray-800 rounded-2xl p-8 text-center">
+                        <span class="text-9xl">🦸‍♂️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-32 bg-black">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">초능력</h2>
+                <div class="w-20 h-1 bg-white mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400">악당을 물리치기 위한 제 특별한 능력들입니다</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Skill 1 -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg card-hover border border-gray-800">
+                    <div class="w-14 h-14 bg-red-900/30 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">🔥</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">열시선</h3>
+                    <p class="text-gray-400 text-sm mb-4">눈에서 레이저 발사</p>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="bg-red-500 h-2 rounded-full skill-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg card-hover border border-gray-800">
+                    <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">🦅</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">비행</h3>
+                    <p class="text-gray-400 text-sm mb-4">하늘을 나는 능력</p>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="bg-blue-500 h-2 rounded-full skill-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg card-hover border border-gray-800">
+                    <div class="w-14 h-14 bg-green-900/30 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">💪</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">초인력</h3>
+                    <p class="text-gray-400 text-sm mb-4">아주 센 힘</p>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full skill-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg card-hover border border-gray-800">
+                    <div class="w-14 h-14 bg-yellow-900/30 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">⚡</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">초스피드</h3>
+                    <p class="text-gray-400 text-sm mb-4">빛보다 빨리 달리기</p>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="bg-yellow-500 h-2 rounded-full skill-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 md:py-32 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">주요 업적</h2>
+                <div class="w-20 h-1 bg-white mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400">그동안 세상을 구하기 위해 수행한 프로젝트들입니다</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden card-hover border border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
+                        <span class="text-6xl">🌆</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">메트로폴리스 방어</h3>
+                        <p class="text-gray-400 text-sm mb-4">도시를 파괴하려는 거대 로봇 군단을 물리치고 시민들을 구조했습니다.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-red-900/30 text-red-400 rounded-full text-xs font-medium">열시선</span>
+                            <span class="px-3 py-1 bg-blue-900/30 text-blue-400 rounded-full text-xs font-medium">비행</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden card-hover border border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <span class="text-6xl">🌊</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">대홍수 구조 작전</h3>
+                        <p class="text-gray-400 text-sm mb-4">대홍수로 고립된 마을 주민 10,000명을 안전하게 구조했습니다.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-green-900/30 text-green-400 rounded-full text-xs font-medium">초인력</span>
+                            <span class="px-3 py-1 bg-blue-900/30 text-blue-400 rounded-full text-xs font-medium">비행</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden card-hover border border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                        <span class="text-6xl">☄️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">소행성 충돌 방지</h3>
+                        <p class="text-gray-400 text-sm mb-4">지구로 향하던 거대 소행성을 부수어 인류를 멸망에서 구했습니다.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-yellow-900/30 text-yellow-400 rounded-full text-xs font-medium">초스피드</span>
+                            <span class="px-3 py-1 bg-green-900/30 text-green-400 rounded-full text-xs font-medium">초인력</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden card-hover border border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                        <span class="text-6xl">🏦</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">은행 강도 검거</h3>
+                        <p class="text-gray-400 text-sm mb-4">무장 강도단의 은행 털이를 저지하고 모든 인질을 무사히 구출했습니다.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-red-900/30 text-red-400 rounded-full text-xs font-medium">열시선</span>
+                            <span class="px-3 py-1 bg-yellow-900/30 text-yellow-400 rounded-full text-xs font-medium">초스피드</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden card-hover border border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center">
+                        <span class="text-6xl">🌋</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">화산 폭발 진압</h3>
+                        <p class="text-gray-400 text-sm mb-4">폭발 직전의 화산을 냉각시켜 주변 마을을 화산재와 용암에서 보호했습니다.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-blue-900/30 text-blue-400 rounded-full text-xs font-medium">호흡력</span>
+                            <span class="px-3 py-1 bg-green-900/30 text-green-400 rounded-full text-xs font-medium">초인력</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="bg-gray-800 rounded-2xl overflow-hidden card-hover border border-gray-700">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <span class="text-6xl">🚂</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">열차 탈선 사고</h3>
+                        <p class="text-gray-400 text-sm mb-4">탈선한 초고속 열차를 공중에서 받아내어 대형 참사를 막았습니다.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-green-900/30 text-green-400 rounded-full text-xs font-medium">초인력</span>
+                            <span class="px-3 py-1 bg-yellow-900/30 text-yellow-400 rounded-full text-xs font-medium">초스피드</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 bg-black">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">연락처</h2>
+                <div class="w-20 h-1 bg-white mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400">위급한 상황이나 도움이 필요하시면 언제든지 연락주세요</p>
+            </div>
+            <div class="bg-gray-900 rounded-2xl shadow-xl p-8 md:p-12 border border-gray-800">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">이메일</h3>
+                                <a href="mailto:superman@gmail.com" class="text-gray-400 hover:text-white">superman@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">활동 지역</h3>
+                                <p class="text-gray-400">메트로폴리스 및 전 세계</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">대응 시간</h3>
+                                <p class="text-gray-400">24시간 / 365일</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center items-center bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl p-8 text-center">
+                        <span class="text-6xl mb-4">🆘</span>
+                        <h3 class="text-xl font-semibold text-white mb-2">긴급 상황?</h3>
+                        <p class="text-gray-300 text-sm mb-4">S.O.S 신호를 보내주세요!<br>최대한 빠르게 도착합니다.</p>
+                        <button class="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
+                            S.O.S 보내기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-2xl font-bold">SUPERMAN</span>
+                    <p class="text-gray-400 text-sm mt-1">정의를 위해 싸웁니다</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <span class="sr-only">Twitter</span>
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <span class="sr-only">GitHub</span>
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 슈퍼맨. 모든 권리 보유. Truth, Justice and a Better Tomorrow.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Animate skill bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+            observer.observe(bar);
+        });
+    </script>
+</body>
+</html>
